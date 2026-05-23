@@ -1,0 +1,36 @@
+[project]
+name = "yt-mcp-server"
+version = "0.1.0"
+description = "Read-first YouTube MCP server with OAuth access to private account data."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "google-api-python-client>=2.160.0",
+    "google-auth>=2.38.0",
+    "google-auth-httplib2>=0.2.0",
+    "google-auth-oauthlib>=1.2.1",
+    "mcp>=1.2.0",
+    "pydantic>=2.10.0",
+    "python-dotenv>=1.0.1",
+]
+
+[project.scripts]
+yt-mcp-server = "yt_mcp_server.server:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
